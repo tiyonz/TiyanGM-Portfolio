@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Vitae | Tiyan Gandhi Manara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-body: #f4f7f6;
+      --primary-dark: #0f3830;
+      --teal-card-header: #13463c;
+      --accent-amber: #e5a84b;
+      --accent-hover: #d29437;
+      --mint-pill: #d6eee7;
+      --mint-text: #0e4438;
+      --text-dark: #1b2e2b;
+      --text-muted: #4e635f;
+      --border-card: #d9e6e2;
+      --radius-card: 20px;
+      --shadow-card: 0 10px 30px rgba(15, 56, 48, 0.07);
+      --transition: all 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg-body); color: var(--text-dark); line-height: 1.6; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Navigation Bar */
+    header {
+      background-color: var(--primary-dark);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand-title { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+    .brand-title span { color: var(--accent-amber); }
+    .nav-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .btn-back-hub {
+      color: #cbdcd7; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
+    }
+    .btn-back-hub:hover { color: var(--accent-amber); }
+    .btn-print-cv {
+      background: var(--accent-amber); color: var(--primary-dark); border: none;
+      padding: 8px 18px; border-radius: 30px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: var(--transition);
+    }
+    .btn-print-cv:hover { background: var(--accent-hover); }
+
+    /* Banner */
+    .service-banner {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 46px 0 56px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      margin-bottom: 40px;
+    }
+    .service-tag {
+      color: var(--accent-amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.82rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .service-banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.7rem;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+    .service-banner p { color: #cbdcd7; font-size: 1.05rem; max-width: 750px; }
+
+    /* Main CV Card */
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 38px 42px;
+      margin-bottom: 45px;
+    }
+    .cv-grid { display: grid; grid-template-columns: 0.88fr 1.45fr; gap: 36px; align-items: start; }
+
+    .cv-sidebar {
+      background: #f8fbfa;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 26px 22px;
+    }
+    .cv-photo-wrap { text-align: center; margin-bottom: 18px; }
+    .cv-photo {
+      width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
+      border: 4px solid var(--accent-amber);
+    }
+    .subhead {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal-card-header);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-card);
+    }
+    .subhead:first-child { margin-top: 0; }
+
+    .cv-meta-list { list-style: none; margin-top: 12px; }
+    .cv-meta-list li {
+      font-size: 0.88rem; color: var(--text-dark); margin-bottom: 11px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .cv-meta-list i { color: var(--teal-card-header); margin-top: 3px; width: 16px; text-align: center; }
+    .cv-meta-list a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+    .cv-meta-list a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .cv-pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .cv-pill {
+      background: var(--mint-pill); color: var(--mint-text); padding: 5px 12px;
+      border-radius: 20px; font-size: 0.79rem; font-weight: 600;
+    }
+
+    .exp-item { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-card); }
+    .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .exp-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .exp-role { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); }
+    .exp-period {
+      font-size: 0.8rem;
+      background: #eef5f3; color: var(--teal-card-header); padding: 3px 10px; border-radius: 20px; font-weight: 700;
+    }
+    .exp-company { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin: 4px 0 10px; }
+    .bullet-list { list-style: none; }
+    .bullet-list li {
+      position: relative; padding-left: 18px; margin-bottom: 7px; font-size: 0.92rem; color: var(--text-muted);
+    }
+    .bullet-list li::before {
+      content: "•"; color: var(--teal-card-header); font-size: 1.3rem; position: absolute; left: 0; top: -5px;
+    }
+    .tools-note { font-size: 0.82rem; color: var(--teal-card-header); font-weight: 600; margin-top: 8px; }
+
+    .hire-box {
+      background: var(--primary-dark); color: #fff; border-radius: var(--radius-card);
+      padding: 40px; text-align: center; margin: 40px 0 30px;
+    }
+    .hire-box h3 { font-family: 'Playfair Display', serif; font-size: 2.1rem; margin-bottom: 10px; }
+    .hire-box p { color: #cbdcd7; margin-bottom: 22px; }
+    .btn-email {
+      background: var(--accent-amber); color: var(--primary-dark); text-decoration: none;
+      padding: 13px 30px; border-radius: 30px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .cv-grid { grid-template-columns: 1fr; }
+      .slide-card { padding: 24px 20px; }
+      .service-banner h1 { font-size: 2.1rem; }
+    }
+    @media print {
+      header, .service-banner, .hire-box { display: none !important; }
+      body { background: #fff; }
+      .slide-card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-title">Tiyan Gandhi <span>Portfolio</span></a>
+      <div class="nav-actions">
+        <a href="other-services.html" class="btn-back-hub"><i class="fa-solid fa-layer-group"></i> Other Services</a>
+        <a href="index.html" class="btn-back-hub"><i class="fa-solid fa-arrow-left"></i> Back to Main Menu</a>
+        <button type="button" onclick="window.print()" class="btn-print-cv"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="service-banner">
+    <div class="container">
+      <span class="service-tag">Curriculum Vitae</span>
+      <h1>Tiyan Gandhi Manara</h1>
+      <p>Virtual Assistant | Administrative Support | Web Research &amp; Lead List Specialist</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="slide-card">
+      <div class="cv-grid">
+
+        <!-- Sidebar -->
+        <aside class="cv-sidebar">
+          <div class="cv-photo-wrap">
+            <img src="images/foto.jpg" alt="Tiyan Gandhi Manara" class="cv-photo" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400'">
+            <h3 style="margin-top:12px; color:var(--primary-dark); font-size:1.2rem;">Tiyan Gandhi Manara</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Virtual Assistant | Admin Support &amp; Web Search</p>
+          </div>
+
+          <p class="subhead">Contact &amp; Profiles</p>
+          <ul class="cv-meta-list">
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:tiyangandhi.bisnis@gmail.com">tiyangandhi.bisnis@gmail.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i> <span>West Java, Indonesia</span></li>
+            <li><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/tiyangandhi/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+            <li><i class="fa-solid fa-briefcase"></i> <a href="https://www.upwork.com/freelancers/~01c39e42b76d86d3b2?mp_source=share" target="_blank" rel="noopener noreferrer">Upwork Profile</a></li>
+            <li><i class="fa-solid fa-globe"></i> <a href="https://www.freelancer.com/u/Tiyan745" target="_blank" rel="noopener noreferrer">Freelancer Profile</a></li>
+          </ul>
+
+          <p class="subhead">Education</p>
+          <ul class="cv-meta-list">
+            <li><i class="fa-solid fa-graduation-cap"></i> <span><strong>Politeknik LP3I</strong> (2012 – 2015)<br>Associate Degree in Accounting, Bandung (GPA 3.11)</span></li>
+          </ul>
+
+          <p class="subhead">Skills</p>
+          <div class="cv-pill-group">
+            <span class="cv-pill">Data Entry &amp; Cleaning</span>
+            <span class="cv-pill">Excel Reports &amp; PivotTables</span>
+            <span class="cv-pill">Google Sheets</span>
+            <span class="cv-pill">Records &amp; Document Mgmt.</span>
+            <span class="cv-pill">Inventory &amp; Stock Tracking</span>
+            <span class="cv-pill">Procurement &amp; Vendors</span>
+            <span class="cv-pill">SOP &amp; Reporting</span>
+            <span class="cv-pill">Web Search &amp; Lead Lists</span>
+            <span class="cv-pill">Attention to Detail</span>
+          </div>
+
+          <p class="subhead">Tools</p>
+          <div class="cv-pill-group">
+            <span class="cv-pill">Microsoft Excel</span>
+            <span class="cv-pill">Google Sheets</span>
+            <span class="cv-pill">Google Search Operator</span>
+            <span class="cv-pill">Apollo</span>
+            <span class="cv-pill">Hunter</span>
+            <span class="cv-pill">LinkedIn</span>
+          </div>
+        </aside>
+
+        <!-- Main Experience Column -->
+        <div>
+          <p class="subhead">Profile</p>
+          <p style="font-size:0.95rem; color:var(--text-dark); margin-bottom:24px;">
+            Experienced professional with over 13 years of experience in administration, procurement, credit analysis, and operations across finance, distribution, and startup environments. Bringing a strong background in analytical, administrative, operational, and management responsibilities, now transitioning into remote work with a focus on Virtual Assistant, Administrative Support, and Web Search.
+          </p>
+
+          <p class="subhead">Independent Freelance &amp; Early-Stage Work</p>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-role">Freelance Virtual Assistant</span>
+              <span class="exp-period">Present</span>
+            </div>
+            <div class="exp-company">Self-Employed</div>
+            <ul class="bullet-list">
+              <li><strong>Data Entry &amp; Data Cleaning:</strong> Standardizing formats, removing duplicate records, and documenting every change in a clear change log, organized data you can use right away.</li>
+              <li><strong>Admin Support &amp; Spreadsheet Automation:</strong> Building automated workflows, inventory tracking, print-ready invoices, and well-structured spreadsheet systems that reduce manual errors.</li>
+              <li><strong>Web Search &amp; Lead List Building:</strong> Accurate prospect research, identifying key decision-makers through LinkedIn and public registries, and delivering structured lead lists with source and verification status for each lead.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-role">Independent Contractor</span>
+              <span class="exp-period">Dec 2023 – Present</span>
+            </div>
+            <div class="exp-company">Outlier &amp; Appen</div>
+            <ul class="bullet-list">
+              <li>Completed Indonesian speech and language evaluation and transcription tasks on Outlier and Appen, following detailed written guidelines and quality criteria.</li>
+              <li>Wrote clear written rationales and analyzed code-switching and dialect usage to support evaluation decisions.</li>
+              <li>Worked as an independent gig economy partner, handling scheduling, customer communication, and service quality with minimal supervision.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-role">Early-Stage Ventures</span>
+              <span class="exp-period">Apr 2022 – Dec 2023</span>
+            </div>
+            <div class="exp-company">Plastic Waste Venture | IT Consulting | Technology Startup</div>
+            <ul class="bullet-list">
+              <li>Managed early-stage operations with two partners, handling coordination, administration, and partnership management.</li>
+              <li>Supported marketing, website content, and administrative documentation.</li>
+              <li>Maintained transaction records and documentation for business activities.</li>
+            </ul>
+            <div class="tools-note">Tools: Microsoft Excel, Google Sheets, Google Apps Script, WordPress, HTML, BNB Chain, Trust Wallet (transaction records)</div>
+          </div>
+
+          <p class="subhead" style="margin-top:26px;">Professional Experience | Operations, Procurement, Credit &amp; Administration</p>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-role">Operations &amp; Procurement</span>
+              <span class="exp-period">Mar 2016 – Mar 2022</span>
+            </div>
+            <div class="exp-company">PT Agra Bintan Perkasa (Operations &amp; Stock) • PT Cahaya Putra Sukses (General Affair Supervisor &amp; Project Management Officer) • PT Kopel Lahan Andalan (General Affair to Sales Admin)</div>
+            <ul class="bullet-list">
+              <li>Managed stock control and inventory records, and prepared weekly and monthly Excel reports.</li>
+              <li>Handled procurement of goods and services, procurement logs, vendor contracts, and SOPs.</li>
+              <li>Prepared cost comparisons, kept inventory and marketing records, and processed commissions and closing fees with organized records.</li>
+            </ul>
+            <div class="tools-note">Tools: Microsoft Excel, PowerPoint, spreadsheets</div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <span class="exp-role">Credit Analysis &amp; Branch Administration</span>
+              <span class="exp-period">Dec 2009 – Mar 2016</span>
+            </div>
+            <div class="exp-company">PT Sinarmas Multifinance • PT Mitra Dana Putra Utama Finance</div>
+            <ul class="bullet-list">
+              <li>Conducted feasibility assessments and re-surveys of credit applicants using 5C analysis, BI Checking, credit scoring, and surveyor results; prepared assessment documentation.</li>
+              <li>Oversaw branch administration, monthly closing, payroll submissions, and cash controls, with regional support across Java, Bali, and Lombok.</li>
+            </ul>
+            <div class="tools-note">Tools: Microsoft Excel</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <div class="hire-box">
+      <h3>Ready to Streamline Your Operations?</h3>
+      <p>Available for Virtual Assistant, Data Entry, Spreadsheet Systems, and Web Research roles.</p>
+      <a href="index.html#contact" class="btn-email"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+    </div>
+  </main>
+
+</body>
+</html>

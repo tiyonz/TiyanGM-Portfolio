@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Other Services & Financial Models | Tiyan Gandhi Manara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-body: #f4f7f6;
+      --primary-dark: #0f3830;
+      --teal-card-header: #13463c;
+      --accent-amber: #e5a84b;
+      --accent-hover: #d29437;
+      --mint-pill: #d6eee7;
+      --mint-text: #0e4438;
+      --text-dark: #1b2e2b;
+      --text-muted: #4e635f;
+      --border-card: #d9e6e2;
+      --radius-card: 20px;
+      --shadow-card: 0 10px 30px rgba(15, 56, 48, 0.07);
+      --transition: all 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg-body); color: var(--text-dark); line-height: 1.6; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Navigation Bar */
+    header {
+      background-color: var(--primary-dark);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand-title { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+    .brand-title span { color: var(--accent-amber); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .btn-back-hub {
+      color: #cbdcd7; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
+    }
+    .btn-back-hub:hover { color: var(--accent-amber); }
+
+    /* Banner */
+    .service-banner {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 50px 0 60px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      margin-bottom: 45px;
+    }
+    .service-tag {
+      color: var(--accent-amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.82rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .service-banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+    }
+    .service-banner p { color: #cbdcd7; font-size: 1.1rem; max-width: 760px; }
+
+    /* Grid 2 Kolom untuk 4 Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-bottom: 45px;
+    }
+
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .slide-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal-card-header);
+    }
+
+    .card-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge-amber {
+      background: var(--accent-amber);
+      color: var(--primary-dark);
+      padding: 5px 13px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-teal {
+      background: var(--teal-card-header);
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #edf3f1;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .bullet-list { list-style: none; margin-bottom: 24px; }
+    .bullet-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+    .bullet-list li::before {
+      content: "•";
+      color: var(--teal-card-header);
+      font-size: 1.4rem;
+      position: absolute;
+      left: 2px;
+      top: -6px;
+    }
+
+    .project-link-btn {
+      background: var(--teal-card-header);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: var(--transition);
+    }
+    .project-link-btn:hover {
+      background: var(--accent-amber);
+      color: var(--primary-dark);
+    }
+
+    /* Hire Me CTA */
+    .hire-box {
+      background: var(--primary-dark);
+      color: #fff;
+      border-radius: var(--radius-card);
+      padding: 40px;
+      text-align: center;
+      margin: 20px 0 40px;
+    }
+    .hire-box h3 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 10px; }
+    .hire-box p { color: #cbdcd7; margin-bottom: 24px; }
+    .btn-email {
+      background: var(--accent-amber);
+      color: var(--primary-dark);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-email:hover { background: var(--accent-hover); }
+
+    @media (max-width: 860px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .slide-card { padding: 24px 20px; }
+      .card-title { font-size: 1.45rem; }
+      .service-banner h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-title">Tiyan Gandhi <span>Portfolio</span></a>
+      <div class="nav-actions">
+        <a href="cv.html" class="btn-back-hub"><i class="fa-regular fa-id-card"></i> View CV</a>
+        <a href="index.html" class="btn-back-hub"><i class="fa-solid fa-arrow-left"></i> Back to Main Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="service-banner">
+    <div class="container">
+      <span class="service-tag">Other Services &amp; Portfolio</span>
+      <h1>Financial Feasibility &amp; Business Plan Models</h1>
+      <p>Interactive Excel-to-web financial calculators, HPP structures, unit economics, and multi-year cashflow simulations across property, agro-industry, and retail expansion.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="projects-grid">
+
+      <!-- CARD 1: FULL PROPERTY CASHFLOW -->
+      <article class="slide-card">
+        <div>
+          <div class="card-badges">
+            <span class="badge-amber">Property Development</span>
+            <span class="badge-teal">Full Model</span>
+          </div>
+          <h2 class="card-title">Property Business Plan Calculator (Land-to-Cashflow)</h2>
+          <p class="card-desc">Comprehensive financial model translating raw land acquisition, construction HPP, operational expenses, and sales velocity into dynamic multi-year cashflow projections.</p>
+          <ul class="bullet-list">
+            <li>Integrated cost structure modeling across land permits, legalities, infrastructure, and building construction.</li>
+            <li>Dynamic Profit &amp; Loss and cashflow schedule based on adjustable sales velocity assumptions.</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://tiyonz.github.io/Tiyan-Gandhi-Manara---Resume/calculator/" class="project-link-btn" target="_blank" rel="noopener noreferrer">
+            <span>View Interactive Model</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- CARD 2: QUICK PROPERTY FEASIBILITY SUMMARY -->
+      <article class="slide-card">
+        <div>
+          <div class="card-badges">
+            <span class="badge-amber">Property Feasibility</span>
+            <span class="badge-teal">Executive Summary</span>
+          </div>
+          <h2 class="card-title">Quick Property Feasibility Summary</h2>
+          <p class="card-desc">High-level feasibility model designed for rapid executive evaluation of residential development proposals without full multi-year cashflow schedules.</p>
+          <ul class="bullet-list">
+            <li>Modeled land HPP formation per m² derived from Capex, Opex, and sales deductions (Sales Fee 4%, Legal 2%, Tax 2.5%).</li>
+            <li>Features instant pricing preset simulations to evaluate net profit sensitivity and profit margins.</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://tiyonz.github.io/Tiyan-Gandhi-Manara---Resume/property-summary/" class="project-link-btn" target="_blank" rel="noopener noreferrer">
+            <span>View Interactive Model</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- CARD 3: AGRO-INDUSTRY FEASIBILITY (SENTRA AREN) -->
+      <article class="slide-card">
+        <div>
+          <div class="card-badges">
+            <span class="badge-amber">Agro-Industry</span>
+            <span class="badge-teal">Feasibility Study</span>
+          </div>
+          <h2 class="card-title">Sentra Aren Integrated Feasibility Model</h2>
+          <p class="card-desc">End-to-end supply chain and financial business plan for an integrated palm sugar processing enterprise from raw material sourcing to commercial distribution.</p>
+          <ul class="bullet-list">
+            <li>Modeled processing plant capacity, variable production dynamics, and B2B/B2C commercial pricing structures.</li>
+            <li>Evaluated Break-Even Point (BEP) metrics and long-term sustainable operational profit margins.</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://tiyonz.github.io/Tiyan-Gandhi-Manara---Resume/sentra-aren/" class="project-link-btn" target="_blank" rel="noopener noreferrer">
+            <span>View Interactive Model</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- CARD 4: RETAIL NETWORK EXPANSION (WAKITA STORE) -->
+      <article class="slide-card">
+        <div>
+          <div class="card-badges">
+            <span class="badge-amber">Retail Expansion</span>
+            <span class="badge-teal">Unit Economics</span>
+          </div>
+          <h2 class="card-title">Wakita Retail Store Network Expansion Model</h2>
+          <p class="card-desc">Financial feasibility framework engineered to standardize unit-level economics for multi-outlet retail store expansions.</p>
+          <ul class="bullet-list">
+            <li>Calculated initial CapEx per outlet (renovations, inventory, equipment) and daily/monthly operational expenses.</li>
+            <li>Determined minimum daily transaction targets required to achieve target Payback Period and investor ROI.</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://tiyonz.github.io/Tiyan-Gandhi-Manara---Resume/wakita-retail/" class="project-link-btn" target="_blank" rel="noopener noreferrer">
+            <span>View Interactive Model</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <div class="hire-box">
+      <h3>Need Custom Financial Modeling or Business Spreadsheets?</h3>
+      <p>I can help build structured Excel &amp; Google Sheets financial models, feasibility calculators, and operational trackers.</p>
+      <a href="index.html#contact" class="btn-email"><i class="fa-solid fa-envelope"></i> Get in Touch</a>
+    </div>
+
+  </main>
+
+</body>
+</html>
